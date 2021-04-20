@@ -23,7 +23,7 @@ If your server doesn’t have the composer install, you can easily install it by
 
 **Step 4:** Next, remove the old cache by executing command:
 
-`composer rm -rf var/cache/prod`
+`rm -rf var/cache/prod`
 
 **Step 5:** When you are finished with adding new packages, use the oro:platform: update command to make the application aware of the newly installed extension:
 

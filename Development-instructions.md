@@ -2,6 +2,18 @@
 - [Unit tests](#unit-tests)
 - [Code sniffer](#code-sniffer)
 
+## Setting up the environment
+
+Please set the following resource limits in your PHP configuration:
+
+```
+max_execution_time = 360
+max_input_time = 120
+max_input_vars = 10000
+memory_limit = 512M
+xdebug.max_nesting_level=1000
+```
+
 ## Development commands
 
 In order to install plugin for development copy whole content of a Mollie folder to a  oro shop src folder and then
