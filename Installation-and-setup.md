@@ -7,6 +7,9 @@
 First, you need your own Mollie Account. If you don't have an account already, please go to [Mollie signup page](https://www.mollie.com/signup/) and create a new account.
 
 ## 2. Install Module
+
+### Installation using composer  
+
 OROCommerce uses the Composer to manage the module package and the library. Composer is a dependency manager for PHP. Composer declares the libraries your project depends on and it will manage (install/update) them for you.
 
 `composer –v`
@@ -33,6 +36,24 @@ If your server doesn’t have the composer install, you can easily install it by
 
 `php bin/console cache:clear --env=prod`
 
+### Manual installation
+
+**Step 1:** Please go to your root OroCommerce project directory and navigate to the `src` folder.
+
+**Step 2:** There you should create structure `Mollie > Bundle > PaymentBundle` and paste content of Mollie plugin directory.
+
+![image](https://user-images.githubusercontent.com/81744738/164485755-11e60348-d329-4e1d-b432-8a7b6d6176af.png)
+
+**Step 3:** Then, run commands:
+
+`rm -rf var/cache/prod`
+`php bin/console oro:platform:update --env=prod --force`
+`php bin/console cache:clear --env=prod`
+`php bin/console oro:migration:load --bundles="MolliePaymentBundle" --env=prod --force`
+`php bin/console oro:entity-extend:update-config --env=prod`
+`php bin/console oro:entity-extend:update-schema --env=prod`
+`php bin/console oro:entity-extend:cache:warmup --env=prod`
+`php bin/console oro:assets:install  --symlink --env=prod`
 
 ## 3. Authorization with Mollie
 
@@ -82,5 +103,3 @@ Under the `Authorization` tab, the organization API token and mode can be change
 Under the `Website profile` tab, the Mollie website profile can be selected.
 
 ![image](https://user-images.githubusercontent.com/20204230/109659395-ee03b380-7b67-11eb-9349-60ea2c89bc6b.png)
-
-
