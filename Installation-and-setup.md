@@ -47,12 +47,19 @@ If your server doesn’t have the composer install, you can easily install it by
 **Step 3:** Then, run commands:
 
 `rm -rf var/cache/prod`
+
 `php bin/console oro:platform:update --env=prod --force`
+
 `php bin/console cache:clear --env=prod`
+
 `php bin/console oro:migration:load --bundles="MolliePaymentBundle" --env=prod --force`
+
 `php bin/console oro:entity-extend:update-config --env=prod`
+
 `php bin/console oro:entity-extend:update-schema --env=prod`
+
 `php bin/console oro:entity-extend:cache:warmup --env=prod`
+
 `php bin/console oro:assets:install  --symlink --env=prod`
 
 ## 3. Authorization with Mollie
